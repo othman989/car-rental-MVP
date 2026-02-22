@@ -1,0 +1,21 @@
+{
+  "id": "51dbaa531a68b022",
+  "filePath": "c:\\Users\\Eljabri\\Downloads\\car-rental-mvp\\lib\\supabase\\server.ts",
+  "timestamp": 1763061043543,
+  "originalContent": "import { createServerClient } from \"@supabase/ssr\"\nimport { cookies } from \"next/headers\"\n\n/**\n * Especially important if using Fluid compute: Don't put this client in a\n * global variable. Always create a new client within each function when using\n * it.\n */\nexport async function createClient() {\n  const cookieStore = await cookies()\n\n  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL\n  const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY\n\n  if (!supabaseUrl || !supabaseKey) {\n    throw new Error('Missing Supabase credentials')\n  }\n\n  return createServerClient(supabaseUrl, supabaseKey, {\n    cookies: {\n      getAll() {\n        return cookieStore.getAll()\n      },\n      setAll(cookiesToSet) {\n        try {\n          cookiesToSet.forEach(({ name, value, options }) => cookieStore.set(name, value, options))\n        } catch {\n          // The \"setAll\" method was called from a Server Component.\n          // This can be ignored if you have middleware refreshing\n          // user sessions.\n        }\n      },\n    },\n  })\n}\n",
+  "toolName": "auto-backup",
+  "toolInput": {
+    "file_path": "lib\\supabase\\server.ts",
+    "trigger": "local-change"
+  },
+  "metadata": {
+    "lineCount": 36,
+    "characterCount": 1048,
+    "fileSize": 1048,
+    "language": "typescript",
+    "mimeType": "text/plain",
+    "contentHash": "33a7e1906cbe70e5074e0ad8fb79dd0375b2e05b72ad109069d307b58255d988"
+  },
+  "backupType": "auto-local-change",
+  "checkpointLabel": "File modified: server.ts"
+}

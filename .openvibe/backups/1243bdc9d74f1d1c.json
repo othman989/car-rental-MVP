@@ -1,0 +1,21 @@
+{
+  "id": "1243bdc9d74f1d1c",
+  "filePath": "c:\\Users\\Eljabri\\Downloads\\car-rental-mvp\\components\\revenue-chart.tsx",
+  "timestamp": 1763061032446,
+  "originalContent": "\"use client\"\n\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { ChartContainer, ChartTooltip, ChartTooltipContent } from \"@/components/ui/chart\"\nimport { Area, AreaChart, ResponsiveContainer, XAxis, YAxis } from \"recharts\"\nimport { DollarSign } from \"lucide-react\"\n\ninterface Rental {\n  id: string\n  total_amount: number\n  created_at: string\n  status: string\n}\n\ninterface RevenueChartProps {\n  rentals: Rental[]\n}\n\nexport function RevenueChart({ rentals }: RevenueChartProps) {\n  // Process data for the last 6 months\n  const processRevenueData = () => {\n    const months = []\n    const now = new Date()\n\n    for (let i = 5; i >= 0; i--) {\n      const date = new Date(now.getFullYear(), now.getMonth() - i, 1)\n      const monthName = date.toLocaleDateString(\"en-US\", { month: \"short\" })\n      const year = date.getFullYear()\n\n      const monthRevenue = rentals\n        .filter((rental) => {\n          const rentalDate = new Date(rental.created_at)\n          return (\n            rentalDate.getMonth() === date.getMonth() &&\n            rentalDate.getFullYear() === date.getFullYear() &&\n            (rental.status === \"completed\" || rental.status === \"active\")\n          )\n        })\n        .reduce((sum, rental) => sum + rental.total_amount, 0)\n\n      months.push({\n        month: `${monthName} ${year}`,\n        revenue: monthRevenue,\n      })\n    }\n\n    return months\n  }\n\n  const data = processRevenueData()\n  const totalRevenue = data.reduce((sum, item) => sum + item.revenue, 0)\n\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle className=\"flex items-center gap-2\">\n          <DollarSign className=\"h-5 w-5\" />\n          Revenue Trend\n        </CardTitle>\n        <CardDescription>Monthly revenue over the last 6 months</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <div className=\"mb-4\">\n          <div className=\"text-2xl font-bold\">${totalRevenue.toLocaleString()}</div>\n          <p className=\"text-xs text-muted-foreground\">Total revenue (6 months)</p>\n        </div>\n\n        <ChartContainer\n          config={{\n            revenue: {\n              label: \"Revenue\",\n              color: \"hsl(var(--chart-1))\",\n            },\n          }}\n          className=\"h-[200px]\"\n        >\n          <ResponsiveContainer width=\"100%\" height=\"100%\">\n            <AreaChart data={data}>\n              <XAxis dataKey=\"month\" tick={{ fontSize: 12 }} tickLine={false} axisLine={false} />\n              <YAxis tick={{ fontSize: 12 }} tickLine={false} axisLine={false} tickFormatter={(value) => `$${value}`} />\n              <ChartTooltip content={<ChartTooltipContent />} formatter={(value) => [`$${value}`, \"Revenue\"]} />\n              <Area\n                type=\"monotone\"\n                dataKey=\"revenue\"\n                stroke=\"hsl(var(--chart-1))\"\n                fill=\"hsl(var(--chart-1))\"\n                fillOpacity={0.2}\n                strokeWidth={2}\n              />\n            </AreaChart>\n          </ResponsiveContainer>\n        </ChartContainer>\n      </CardContent>\n    </Card>\n  )\n}\n",
+  "toolName": "auto-backup",
+  "toolInput": {
+    "file_path": "components\\revenue-chart.tsx",
+    "trigger": "local-change"
+  },
+  "metadata": {
+    "lineCount": 97,
+    "characterCount": 3088,
+    "fileSize": 3088,
+    "language": "typescript",
+    "mimeType": "text/plain",
+    "contentHash": "5895c55e8d063d356a4154fc2bc58c57945d5fd687085a42596a7ec07ce4f041"
+  },
+  "backupType": "auto-local-change",
+  "checkpointLabel": "File modified: revenue-chart.tsx"
+}

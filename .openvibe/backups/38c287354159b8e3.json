@@ -1,0 +1,21 @@
+{
+  "id": "38c287354159b8e3",
+  "filePath": "c:\\Users\\Eljabri\\Downloads\\car-rental-mvp\\scripts\\003_create_customers_table.sql",
+  "timestamp": 1763061046939,
+  "originalContent": "-- Create customers table\nCREATE TABLE IF NOT EXISTS public.customers (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  agency_id UUID NOT NULL REFERENCES public.agencies(id) ON DELETE CASCADE,\n  first_name TEXT NOT NULL,\n  last_name TEXT NOT NULL,\n  email TEXT NOT NULL,\n  phone TEXT NOT NULL,\n  date_of_birth DATE,\n  license_number TEXT NOT NULL,\n  license_expiry DATE,\n  address TEXT,\n  city TEXT,\n  country TEXT,\n  is_blacklisted BOOLEAN DEFAULT FALSE,\n  blacklist_reason TEXT,\n  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),\n  updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),\n  UNIQUE(agency_id, email),\n  UNIQUE(agency_id, license_number)\n);\n\n-- Enable RLS for customers\nALTER TABLE public.customers ENABLE ROW LEVEL SECURITY;\n\n-- Create policies for customers\nCREATE POLICY \"customers_select_own_agency\" ON public.customers \n  FOR SELECT USING (agency_id = auth.uid());\n\nCREATE POLICY \"customers_insert_own_agency\" ON public.customers \n  FOR INSERT WITH CHECK (agency_id = auth.uid());\n\nCREATE POLICY \"customers_update_own_agency\" ON public.customers \n  FOR UPDATE USING (agency_id = auth.uid());\n\nCREATE POLICY \"customers_delete_own_agency\" ON public.customers \n  FOR DELETE USING (agency_id = auth.uid());\n",
+  "toolName": "auto-backup",
+  "toolInput": {
+    "file_path": "scripts\\003_create_customers_table.sql",
+    "trigger": "local-change"
+  },
+  "metadata": {
+    "lineCount": 38,
+    "characterCount": 1225,
+    "fileSize": 1225,
+    "language": "sql",
+    "mimeType": "text/plain",
+    "contentHash": "b500ef708785c6ef3e7c5f146468655a10a7888abd7ce357cbb478addf83c8d9"
+  },
+  "backupType": "auto-local-change",
+  "checkpointLabel": "File modified: 003_create_customers_table.sql"
+}

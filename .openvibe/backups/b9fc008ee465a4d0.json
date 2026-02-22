@@ -1,0 +1,21 @@
+{
+  "id": "b9fc008ee465a4d0",
+  "filePath": "c:\\Users\\Eljabri\\Downloads\\car-rental-mvp\\components\\ui\\collapsible.tsx",
+  "timestamp": 1763061035416,
+  "originalContent": "'use client'\n\nimport * as CollapsiblePrimitive from '@radix-ui/react-collapsible'\n\nfunction Collapsible({\n  ...props\n}: React.ComponentProps<typeof CollapsiblePrimitive.Root>) {\n  return <CollapsiblePrimitive.Root data-slot=\"collapsible\" {...props} />\n}\n\nfunction CollapsibleTrigger({\n  ...props\n}: React.ComponentProps<typeof CollapsiblePrimitive.CollapsibleTrigger>) {\n  return (\n    <CollapsiblePrimitive.CollapsibleTrigger\n      data-slot=\"collapsible-trigger\"\n      {...props}\n    />\n  )\n}\n\nfunction CollapsibleContent({\n  ...props\n}: React.ComponentProps<typeof CollapsiblePrimitive.CollapsibleContent>) {\n  return (\n    <CollapsiblePrimitive.CollapsibleContent\n      data-slot=\"collapsible-content\"\n      {...props}\n    />\n  )\n}\n\nexport { Collapsible, CollapsibleTrigger, CollapsibleContent }\n",
+  "toolName": "auto-backup",
+  "toolInput": {
+    "file_path": "components\\ui\\collapsible.tsx",
+    "trigger": "local-change"
+  },
+  "metadata": {
+    "lineCount": 34,
+    "characterCount": 800,
+    "fileSize": 800,
+    "language": "typescript",
+    "mimeType": "text/plain",
+    "contentHash": "89d052508dd671fdc6c823cc299a53537edd00c7067ae9508a2af0a8eeb4348b"
+  },
+  "backupType": "auto-local-change",
+  "checkpointLabel": "File modified: collapsible.tsx"
+}

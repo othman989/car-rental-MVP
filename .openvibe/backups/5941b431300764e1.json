@@ -1,0 +1,21 @@
+{
+  "id": "5941b431300764e1",
+  "filePath": "c:\\Users\\Eljabri\\Downloads\\car-rental-mvp\\components\\ui\\sonner.tsx",
+  "timestamp": 1763061040645,
+  "originalContent": "'use client'\n\nimport { useTheme } from 'next-themes'\nimport { Toaster as Sonner, ToasterProps } from 'sonner'\n\nconst Toaster = ({ ...props }: ToasterProps) => {\n  const { theme = 'system' } = useTheme()\n\n  return (\n    <Sonner\n      theme={theme as ToasterProps['theme']}\n      className=\"toaster group\"\n      style={\n        {\n          '--normal-bg': 'var(--popover)',\n          '--normal-text': 'var(--popover-foreground)',\n          '--normal-border': 'var(--border)',\n        } as React.CSSProperties\n      }\n      {...props}\n    />\n  )\n}\n\nexport { Toaster }\n",
+  "toolName": "auto-backup",
+  "toolInput": {
+    "file_path": "components\\ui\\sonner.tsx",
+    "trigger": "local-change"
+  },
+  "metadata": {
+    "lineCount": 26,
+    "characterCount": 564,
+    "fileSize": 564,
+    "language": "typescript",
+    "mimeType": "text/plain",
+    "contentHash": "5f2418e3437ab5fcf922fefa408f3b0257431ac9353a10c5c3d18fd3e68b30f7"
+  },
+  "backupType": "auto-local-change",
+  "checkpointLabel": "File modified: sonner.tsx"
+}

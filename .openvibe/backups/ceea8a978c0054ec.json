@@ -1,0 +1,21 @@
+{
+  "id": "ceea8a978c0054ec",
+  "filePath": "c:\\Users\\Eljabri\\Downloads\\car-rental-mvp\\components\\ui\\textarea.tsx",
+  "timestamp": 1763061041588,
+  "originalContent": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst Textarea = React.forwardRef<HTMLTextAreaElement, React.ComponentPropsWithoutRef<\"textarea\">>(\n  ({ className, ...props }, ref) => {\n    return (\n      <textarea\n        className={cn(\n          \"flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50\",\n          className,\n        )}\n        ref={ref}\n        {...props}\n      />\n    )\n  },\n)\nTextarea.displayName = \"Textarea\"\n\nexport { Textarea }\n",
+  "toolName": "auto-backup",
+  "toolInput": {
+    "file_path": "components\\ui\\textarea.tsx",
+    "trigger": "local-change"
+  },
+  "metadata": {
+    "lineCount": 22,
+    "characterCount": 708,
+    "fileSize": 708,
+    "language": "typescript",
+    "mimeType": "text/plain",
+    "contentHash": "9255bdedd3b11bdc32eaedd407493bc143acdb312d2c55dbcb814aee1914996f"
+  },
+  "backupType": "auto-local-change",
+  "checkpointLabel": "File modified: textarea.tsx"
+}

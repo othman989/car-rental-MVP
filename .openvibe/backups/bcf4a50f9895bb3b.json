@@ -1,0 +1,21 @@
+{
+  "id": "bcf4a50f9895bb3b",
+  "filePath": "c:\\Users\\Eljabri\\Downloads\\car-rental-mvp\\components\\ui\\checkbox.tsx",
+  "timestamp": 1763061035137,
+  "originalContent": "'use client'\n\nimport * as React from 'react'\nimport * as CheckboxPrimitive from '@radix-ui/react-checkbox'\nimport { CheckIcon } from 'lucide-react'\n\nimport { cn } from '@/lib/utils'\n\nfunction Checkbox({\n  className,\n  ...props\n}: React.ComponentProps<typeof CheckboxPrimitive.Root>) {\n  return (\n    <CheckboxPrimitive.Root\n      data-slot=\"checkbox\"\n      className={cn(\n        'peer border-input dark:bg-input/30 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground dark:data-[state=checked]:bg-primary data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50',\n        className,\n      )}\n      {...props}\n    >\n      <CheckboxPrimitive.Indicator\n        data-slot=\"checkbox-indicator\"\n        className=\"flex items-center justify-center text-current transition-none\"\n      >\n        <CheckIcon className=\"size-3.5\" />\n      </CheckboxPrimitive.Indicator>\n    </CheckboxPrimitive.Root>\n  )\n}\n\nexport { Checkbox }\n",
+  "toolName": "auto-backup",
+  "toolInput": {
+    "file_path": "components\\ui\\checkbox.tsx",
+    "trigger": "local-change"
+  },
+  "metadata": {
+    "lineCount": 33,
+    "characterCount": 1227,
+    "fileSize": 1227,
+    "language": "typescript",
+    "mimeType": "text/plain",
+    "contentHash": "f4629326151cdb4fefbb8d49ff20bcc3ffab3f791fb31b795937650877eae212"
+  },
+  "backupType": "auto-local-change",
+  "checkpointLabel": "File modified: checkbox.tsx"
+}

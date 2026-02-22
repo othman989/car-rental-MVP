@@ -1,0 +1,30 @@
+﻿
+> my-v0-project@0.1.0 lint
+> next lint
+
+node.exe :  Ô¿» 
+ESLint must be 
+installed: pnpm 
+install --save-dev 
+eslint
+Au caractère Ligne:1 
+: 1
++ & "C:\Program Files\
+nodejs/node.exe" 
+"C:\Program 
+Files\nodejs/node_mo 
+...
++ ~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
+~~~~~
+    + CategoryInfo    
+          : NotSpeci  
+  fied: ( Ô¿» ESLin   
+ t mus...save-dev     
+eslint:String) []    
+, RemoteException
+    + FullyQualifiedE 
+   rrorId : NativeCo  
+  mmandError
+ 

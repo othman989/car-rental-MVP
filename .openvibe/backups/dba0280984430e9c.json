@@ -1,0 +1,21 @@
+{
+  "id": "dba0280984430e9c",
+  "filePath": "c:\\Users\\Eljabri\\Downloads\\car-rental-mvp\\scripts\\006_create_notifications_table.sql",
+  "timestamp": 1763061047489,
+  "originalContent": "-- Create notifications table\nCREATE TABLE IF NOT EXISTS public.notifications (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  agency_id UUID NOT NULL REFERENCES public.agencies(id) ON DELETE CASCADE,\n  title TEXT NOT NULL,\n  message TEXT NOT NULL,\n  type TEXT DEFAULT 'info' CHECK (type IN ('info', 'warning', 'error', 'success')),\n  is_read BOOLEAN DEFAULT FALSE,\n  entity_type TEXT, -- Optional: related entity type\n  entity_id UUID, -- Optional: related entity ID\n  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()\n);\n\n-- Enable RLS for notifications\nALTER TABLE public.notifications ENABLE ROW LEVEL SECURITY;\n\n-- Create policies for notifications\nCREATE POLICY \"notifications_select_own_agency\" ON public.notifications \n  FOR SELECT USING (agency_id = auth.uid());\n\nCREATE POLICY \"notifications_update_own_agency\" ON public.notifications \n  FOR UPDATE USING (agency_id = auth.uid());\n\nCREATE POLICY \"notifications_delete_own_agency\" ON public.notifications \n  FOR DELETE USING (agency_id = auth.uid());\n",
+  "toolName": "auto-backup",
+  "toolInput": {
+    "file_path": "scripts\\006_create_notifications_table.sql",
+    "trigger": "local-change"
+  },
+  "metadata": {
+    "lineCount": 26,
+    "characterCount": 1014,
+    "fileSize": 1014,
+    "language": "sql",
+    "mimeType": "text/plain",
+    "contentHash": "6b465eb5a435b2a02973e81f2895ab592ef0dc46413520010903ab476f5cac61"
+  },
+  "backupType": "auto-local-change",
+  "checkpointLabel": "File modified: 006_create_notifications_table.sql"
+}

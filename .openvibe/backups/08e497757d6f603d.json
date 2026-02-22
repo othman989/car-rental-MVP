@@ -1,0 +1,21 @@
+{
+  "id": "08e497757d6f603d",
+  "filePath": "c:\\Users\\Eljabri\\Downloads\\car-rental-mvp\\scripts\\009_enhance_activity_logging.sql",
+  "timestamp": 1763061048667,
+  "originalContent": "-- Add IP address and user agent tracking to activity logs\nALTER TABLE public.activity_logs \nADD COLUMN IF NOT EXISTS ip_address INET,\nADD COLUMN IF NOT EXISTS user_agent TEXT;\n\n-- Create indexes for better performance\nCREATE INDEX IF NOT EXISTS idx_activity_logs_agency_id ON public.activity_logs(agency_id);\nCREATE INDEX IF NOT EXISTS idx_activity_logs_created_at ON public.activity_logs(created_at DESC);\nCREATE INDEX IF NOT EXISTS idx_activity_logs_entity_type ON public.activity_logs(entity_type);\nCREATE INDEX IF NOT EXISTS idx_activity_logs_action_type ON public.activity_logs(action_type);\n\n-- Enhanced logging function with IP and user agent\nCREATE OR REPLACE FUNCTION log_activity_enhanced()\nRETURNS TRIGGER AS $$\nBEGIN\n    -- Insert activity log with enhanced tracking\n    INSERT INTO public.activity_logs (\n        agency_id,\n        user_id,\n        action_type,\n        entity_type,\n        entity_id,\n        old_values,\n        new_values,\n        ip_address,\n        user_agent\n    ) VALUES (\n        COALESCE(NEW.agency_id, OLD.agency_id),\n        auth.uid(),\n        CASE \n            WHEN TG_OP = 'INSERT' THEN TG_TABLE_NAME || '_created'\n            WHEN TG_OP = 'UPDATE' THEN TG_TABLE_NAME || '_updated'\n            WHEN TG_OP = 'DELETE' THEN TG_TABLE_NAME || '_deleted'\n        END,\n        TG_TABLE_NAME,\n        COALESCE(NEW.id, OLD.id),\n        CASE WHEN TG_OP = 'DELETE' THEN to_jsonb(OLD) ELSE to_jsonb(OLD) END,\n        CASE WHEN TG_OP = 'DELETE' THEN NULL ELSE to_jsonb(NEW) END,\n        inet_client_addr(),\n        current_setting('request.headers', true)::json->>'user-agent'\n    );\n    \n    RETURN COALESCE(NEW, OLD);\nEND;\n$$ language 'plpgsql';\n\n-- Update triggers to use enhanced logging\nDROP TRIGGER IF EXISTS log_cars_activity ON public.cars;\nDROP TRIGGER IF EXISTS log_customers_activity ON public.customers;\nDROP TRIGGER IF EXISTS log_rentals_activity ON public.rentals;\n\nCREATE TRIGGER log_cars_activity_enhanced \n    AFTER INSERT OR UPDATE OR DELETE ON public.cars \n    FOR EACH ROW EXECUTE FUNCTION log_activity_enhanced();\n\nCREATE TRIGGER log_customers_activity_enhanced \n    AFTER INSERT OR UPDATE OR DELETE ON public.customers \n    FOR EACH ROW EXECUTE FUNCTION log_activity_enhanced();\n\nCREATE TRIGGER log_rentals_activity_enhanced \n    AFTER INSERT OR UPDATE OR DELETE ON public.rentals \n    FOR EACH ROW EXECUTE FUNCTION log_activity_enhanced();\n",
+  "toolName": "auto-backup",
+  "toolInput": {
+    "file_path": "scripts\\009_enhance_activity_logging.sql",
+    "trigger": "local-change"
+  },
+  "metadata": {
+    "lineCount": 63,
+    "characterCount": 2394,
+    "fileSize": 2394,
+    "language": "sql",
+    "mimeType": "text/plain",
+    "contentHash": "c687286df0d37320d4a0eb7b7c0b84d01994f2446db6f0aa212c52df37b96db2"
+  },
+  "backupType": "auto-local-change",
+  "checkpointLabel": "File modified: 009_enhance_activity_logging.sql"
+}

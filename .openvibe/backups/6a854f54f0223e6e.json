@@ -1,0 +1,21 @@
+{
+  "id": "6a854f54f0223e6e",
+  "filePath": "c:\\Users\\Eljabri\\Downloads\\car-rental-mvp\\app\\dashboard\\marketplace\\page.tsx",
+  "timestamp": 1763061479588,
+  "originalContent": "",
+  "toolName": "auto-backup",
+  "toolInput": {
+    "file_path": "app\\dashboard\\marketplace\\page.tsx",
+    "trigger": "local-change"
+  },
+  "metadata": {
+    "lineCount": 1,
+    "characterCount": 0,
+    "fileSize": 0,
+    "language": "typescript",
+    "mimeType": "text/plain",
+    "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "backupType": "auto-local-change",
+  "checkpointLabel": "File modified: page.tsx"
+}

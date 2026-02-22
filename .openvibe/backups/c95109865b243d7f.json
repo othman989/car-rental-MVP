@@ -1,0 +1,21 @@
+{
+  "id": "c95109865b243d7f",
+  "filePath": "c:\\Users\\Eljabri\\Downloads\\car-rental-mvp\\lib\\supabase\\middleware.ts",
+  "timestamp": 1763061043488,
+  "originalContent": "import { createServerClient } from \"@supabase/ssr\"\nimport { NextResponse, type NextRequest } from \"next/server\"\n\nexport async function updateSession(request: NextRequest) {\n  let supabaseResponse = NextResponse.next({\n    request,\n  })\n\n  // With Fluid compute, don't put this client in a global environment\n  // variable. Always create a new one on each request.\n  const supabase = createServerClient(\n    process.env.NEXT_PUBLIC_SUPABASE_URL!,\n    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,\n    {\n      cookies: {\n        getAll() {\n          return request.cookies.getAll()\n        },\n        setAll(cookiesToSet) {\n          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value))\n          supabaseResponse = NextResponse.next({\n            request,\n          })\n          cookiesToSet.forEach(({ name, value, options }) => supabaseResponse.cookies.set(name, value, options))\n        },\n      },\n    },\n  )\n\n  // Do not run code between createServerClient and\n  // supabase.auth.getUser(). A simple mistake could make it very hard to debug\n  // issues with users being randomly logged out.\n\n  // IMPORTANT: If you remove getUser() and you use server-side rendering\n  // with the Supabase client, your users may be randomly logged out.\n  const {\n    data: { user },\n  } = await supabase.auth.getUser()\n\n  if (request.nextUrl.pathname !== \"/\" && !user && !request.nextUrl.pathname.startsWith(\"/auth\")) {\n    // no user, potentially respond by redirecting the user to the login page\n    const url = request.nextUrl.clone()\n    url.pathname = \"/auth/login\"\n    return NextResponse.redirect(url)\n  }\n\n  // IMPORTANT: You *must* return the supabaseResponse object as it is.\n  // If you're creating a new response object with NextResponse.next() make sure to:\n  // 1. Pass the request in it, like so:\n  //    const myNewResponse = NextResponse.next({ request })\n  // 2. Copy over the cookies, like so:\n  //    myNewResponse.cookies.setAll(supabaseResponse.cookies.getAll())\n  // 3. Change the myNewResponse object to fit your needs, but avoid changing\n  //    the cookies!\n  // 4. Finally:\n  //    return myNewResponse\n  // If this is not done, you may be causing the browser and server to go out\n  // of sync and terminate the user's session prematurely!\n\n  return supabaseResponse\n}\n",
+  "toolName": "auto-backup",
+  "toolInput": {
+    "file_path": "lib\\supabase\\middleware.ts",
+    "trigger": "local-change"
+  },
+  "metadata": {
+    "lineCount": 62,
+    "characterCount": 2304,
+    "fileSize": 2304,
+    "language": "typescript",
+    "mimeType": "text/plain",
+    "contentHash": "04d195fca33b32377408789c5d1c4d6f1554bd32ca7b5fb29f87d88d23b72320"
+  },
+  "backupType": "auto-local-change",
+  "checkpointLabel": "File modified: middleware.ts"
+}

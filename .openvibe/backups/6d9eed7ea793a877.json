@@ -1,0 +1,21 @@
+{
+  "id": "6d9eed7ea793a877",
+  "filePath": "c:\\Users\\Eljabri\\Downloads\\car-rental-mvp\\components\\language-switcher.tsx",
+  "timestamp": 1763061031857,
+  "originalContent": "\"use client\"\n\nimport { useRouter, usePathname } from \"next/navigation\"\nimport { Button } from \"@/components/ui/button\"\nimport { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from \"@/components/ui/dropdown-menu\"\nimport { Globe } from \"lucide-react\"\nimport { locales, localeNames, localeFlags, getLocaleFromPath, removeLocaleFromPath, type Locale } from \"@/lib/i18n\"\n\nexport function LanguageSwitcher() {\n  const router = useRouter()\n  const pathname = usePathname()\n  const currentLocale = getLocaleFromPath(pathname)\n\n  const switchLanguage = (locale: Locale) => {\n    const pathWithoutLocale = removeLocaleFromPath(pathname)\n    const newPath = locale === \"en\" ? pathWithoutLocale : `/${locale}${pathWithoutLocale}`\n    router.push(newPath)\n  }\n\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger asChild>\n        <Button variant=\"outline\" size=\"sm\" className=\"bg-transparent\">\n          <Globe className=\"h-4 w-4 mr-2\" />\n          <span className=\"hidden sm:inline\">{localeNames[currentLocale]}</span>\n          <span className=\"sm:hidden\">{localeFlags[currentLocale]}</span>\n        </Button>\n      </DropdownMenuTrigger>\n      <DropdownMenuContent align=\"end\">\n        {locales.map((locale) => (\n          <DropdownMenuItem\n            key={locale}\n            onClick={() => switchLanguage(locale)}\n            className={currentLocale === locale ? \"bg-gray-100 dark:bg-gray-800\" : \"\"}\n          >\n            <span className=\"mr-2\">{localeFlags[locale]}</span>\n            {localeNames[locale]}\n          </DropdownMenuItem>\n        ))}\n      </DropdownMenuContent>\n    </DropdownMenu>\n  )\n}\n",
+  "toolName": "auto-backup",
+  "toolInput": {
+    "file_path": "components\\language-switcher.tsx",
+    "trigger": "local-change"
+  },
+  "metadata": {
+    "lineCount": 44,
+    "characterCount": 1634,
+    "fileSize": 1634,
+    "language": "typescript",
+    "mimeType": "text/plain",
+    "contentHash": "844b8a6710e11da70b692dbf7ef876548967fd00ac27199db7cd9cb3b8dbfb78"
+  },
+  "backupType": "auto-local-change",
+  "checkpointLabel": "File modified: language-switcher.tsx"
+}

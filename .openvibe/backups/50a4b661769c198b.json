@@ -1,0 +1,21 @@
+{
+  "id": "50a4b661769c198b",
+  "filePath": "c:\\Users\\Eljabri\\Downloads\\car-rental-mvp\\lib\\utils.ts",
+  "timestamp": 1763061044206,
+  "originalContent": "import { clsx, type ClassValue } from 'clsx'\nimport { twMerge } from 'tailwind-merge'\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n",
+  "toolName": "auto-backup",
+  "toolInput": {
+    "file_path": "lib\\utils.ts",
+    "trigger": "local-change"
+  },
+  "metadata": {
+    "lineCount": 7,
+    "characterCount": 166,
+    "fileSize": 166,
+    "language": "typescript",
+    "mimeType": "text/plain",
+    "contentHash": "e46429536f43f5910f5b2b0c50bb2769b510a4558bb4b5d20a3b0a9091dbf7c3"
+  },
+  "backupType": "auto-local-change",
+  "checkpointLabel": "File modified: utils.ts"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "0af364d2baad4518",
+  "filePath": "c:\\Users\\Eljabri\\Downloads\\car-rental-mvp\\components\\ui\\input.tsx",
+  "timestamp": 1763061037263,
+  "originalContent": "import * as React from 'react'\n\nimport { cn } from '@/lib/utils'\n\nfunction Input({ className, type, ...props }: React.ComponentProps<'input'>) {\n  return (\n    <input\n      type={type}\n      data-slot=\"input\"\n      className={cn(\n        'file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 border-input flex h-9 w-full min-w-0 rounded-md border bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',\n        'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',\n        'aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Input }\n",
+  "toolName": "auto-backup",
+  "toolInput": {
+    "file_path": "components\\ui\\input.tsx",
+    "trigger": "local-change"
+  },
+  "metadata": {
+    "lineCount": 22,
+    "characterCount": 968,
+    "fileSize": 968,
+    "language": "typescript",
+    "mimeType": "text/plain",
+    "contentHash": "9469aa9381b196e48d776c767152810f9a747bf58a9196b970b131061b185aa6"
+  },
+  "backupType": "auto-local-change",
+  "checkpointLabel": "File modified: input.tsx"
+}

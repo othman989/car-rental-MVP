@@ -1,0 +1,21 @@
+{
+  "id": "55b5fb77a6eaf6d1",
+  "filePath": "c:\\Users\\Eljabri\\Downloads\\car-rental-mvp\\components\\ui\\skeleton.tsx",
+  "timestamp": 1763061040295,
+  "originalContent": "import { cn } from '@/lib/utils'\n\nfunction Skeleton({ className, ...props }: React.ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot=\"skeleton\"\n      className={cn('bg-accent animate-pulse rounded-md', className)}\n      {...props}\n    />\n  )\n}\n\nexport { Skeleton }\n",
+  "toolName": "auto-backup",
+  "toolInput": {
+    "file_path": "components\\ui\\skeleton.tsx",
+    "trigger": "local-change"
+  },
+  "metadata": {
+    "lineCount": 14,
+    "characterCount": 276,
+    "fileSize": 276,
+    "language": "typescript",
+    "mimeType": "text/plain",
+    "contentHash": "c3005a6a39bd1aaecf3c0c9c61860db480ec5cbd16381556e381bdc3a59b6ac6"
+  },
+  "backupType": "auto-local-change",
+  "checkpointLabel": "File modified: skeleton.tsx"
+}

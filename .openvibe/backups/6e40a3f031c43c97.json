@@ -1,0 +1,21 @@
+{
+  "id": "6e40a3f031c43c97",
+  "filePath": "c:\\Users\\Eljabri\\Downloads\\car-rental-mvp\\components\\notification-actions.tsx",
+  "timestamp": 1763061032016,
+  "originalContent": "\"use client\"\n\nimport { useState } from \"react\"\nimport { useRouter } from \"next/navigation\"\nimport { createClient } from \"@/lib/supabase/client\"\nimport { Button } from \"@/components/ui/button\"\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuItem,\n  DropdownMenuSeparator,\n  DropdownMenuTrigger,\n} from \"@/components/ui/dropdown-menu\"\nimport { MoreVertical, Check, Trash2 } from \"lucide-react\"\n\nexport function NotificationActions() {\n  const router = useRouter()\n  const [isLoading, setIsLoading] = useState(false)\n\n  const markAllAsRead = async () => {\n    setIsLoading(true)\n    try {\n      const supabase = createClient()\n      const {\n        data: { user },\n      } = await supabase.auth.getUser()\n\n      if (user) {\n        await supabase.from(\"notifications\").update({ is_read: true }).eq(\"agency_id\", user.id).eq(\"is_read\", false)\n        router.refresh()\n      }\n    } catch (error) {\n      console.error(\"Error marking notifications as read:\", error)\n    } finally {\n      setIsLoading(false)\n    }\n  }\n\n  const deleteAllRead = async () => {\n    setIsLoading(true)\n    try {\n      const supabase = createClient()\n      const {\n        data: { user },\n      } = await supabase.auth.getUser()\n\n      if (user) {\n        await supabase.from(\"notifications\").delete().eq(\"agency_id\", user.id).eq(\"is_read\", true)\n        router.refresh()\n      }\n    } catch (error) {\n      console.error(\"Error deleting notifications:\", error)\n    } finally {\n      setIsLoading(false)\n    }\n  }\n\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger asChild>\n        <Button variant=\"outline\" size=\"sm\" disabled={isLoading}>\n          <MoreVertical className=\"h-4 w-4\" />\n        </Button>\n      </DropdownMenuTrigger>\n      <DropdownMenuContent align=\"end\">\n        <DropdownMenuItem onClick={markAllAsRead} disabled={isLoading}>\n          <Check className=\"h-4 w-4 mr-2\" />\n          Mark All as Read\n        </DropdownMenuItem>\n        <DropdownMenuSeparator />\n        <DropdownMenuItem onClick={deleteAllRead} disabled={isLoading} className=\"text-red-600\">\n          <Trash2 className=\"h-4 w-4 mr-2\" />\n          Delete All Read\n        </DropdownMenuItem>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  )\n}\n",
+  "toolName": "auto-backup",
+  "toolInput": {
+    "file_path": "components\\notification-actions.tsx",
+    "trigger": "local-change"
+  },
+  "metadata": {
+    "lineCount": 79,
+    "characterCount": 2224,
+    "fileSize": 2224,
+    "language": "typescript",
+    "mimeType": "text/plain",
+    "contentHash": "23102216433d89550498e87d1d51c793e4d1dfea9cac91b9c7d20712c9972970"
+  },
+  "backupType": "auto-local-change",
+  "checkpointLabel": "File modified: notification-actions.tsx"
+}

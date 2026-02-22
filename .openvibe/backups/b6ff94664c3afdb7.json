@@ -1,0 +1,21 @@
+{
+  "id": "b6ff94664c3afdb7",
+  "filePath": "c:\\Users\\Eljabri\\Downloads\\car-rental-mvp\\hooks\\use-mobile.ts",
+  "timestamp": 1763061042780,
+  "originalContent": "import * as React from 'react'\n\nconst MOBILE_BREAKPOINT = 768\n\nexport function useIsMobile() {\n  const [isMobile, setIsMobile] = React.useState<boolean | undefined>(undefined)\n\n  React.useEffect(() => {\n    const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`)\n    const onChange = () => {\n      setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)\n    }\n    mql.addEventListener('change', onChange)\n    setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)\n    return () => mql.removeEventListener('change', onChange)\n  }, [])\n\n  return !!isMobile\n}\n",
+  "toolName": "auto-backup",
+  "toolInput": {
+    "file_path": "hooks\\use-mobile.ts",
+    "trigger": "local-change"
+  },
+  "metadata": {
+    "lineCount": 20,
+    "characterCount": 565,
+    "fileSize": 565,
+    "language": "typescript",
+    "mimeType": "text/plain",
+    "contentHash": "1b43441b273aa21c1e74fefa774d5a7cb50068e5d4c192a8f63b9c95c5580431"
+  },
+  "backupType": "auto-local-change",
+  "checkpointLabel": "File modified: use-mobile.ts"
+}

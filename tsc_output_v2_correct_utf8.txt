@@ -1,0 +1,8 @@
+﻿app/dashboard/cars/sharing/page.tsx(328,68): error TS7006: Parameter 'city' implicitly has an 'any' type.
+app/dashboard/cars/sharing/page.tsx(328,74): error TS7006: Parameter 'index' implicitly has an 'any' type.
+app/dashboard/cars/sharing/page.tsx(339,70): error TS7006: Parameter 'location' implicitly has an 'any' type.
+app/dashboard/cars/sharing/page.tsx(339,80): error TS7006: Parameter 'index' implicitly has an 'any' type.
+components/ui/chart.tsx(31,56): error TS2339: Property 'payload' does not exist on type 'TooltipProps<any, any>'.
+components/ui/chart.tsx(32,54): error TS2339: Property 'label' does not exist on type 'TooltipProps<any, any>'.
+components/ui/chart.tsx(91,25): error TS7006: Parameter 'item' implicitly has an 'any' type.
+components/ui/chart.tsx(91,31): error TS7006: Parameter 'index' implicitly has an 'any' type.

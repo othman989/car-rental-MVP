@@ -1,0 +1,21 @@
+{
+  "id": "5874a7c184916541",
+  "filePath": "c:\\Users\\Eljabri\\Downloads\\car-rental-mvp\\components\\theme-provider.tsx",
+  "timestamp": 1763061032643,
+  "originalContent": "'use client'\n\nimport * as React from 'react'\nimport {\n  ThemeProvider as NextThemesProvider,\n  type ThemeProviderProps,\n} from 'next-themes'\n\nexport function ThemeProvider({ children, ...props }: ThemeProviderProps) {\n  return <NextThemesProvider {...props}>{children}</NextThemesProvider>\n}\n",
+  "toolName": "auto-backup",
+  "toolInput": {
+    "file_path": "components\\theme-provider.tsx",
+    "trigger": "local-change"
+  },
+  "metadata": {
+    "lineCount": 12,
+    "characterCount": 292,
+    "fileSize": 292,
+    "language": "typescript",
+    "mimeType": "text/plain",
+    "contentHash": "7c1edcfa7a0614bfc279aeb8ce3e60e0642b1c24a6ff3d4d03d3e256efc95b20"
+  },
+  "backupType": "auto-local-change",
+  "checkpointLabel": "File modified: theme-provider.tsx"
+}

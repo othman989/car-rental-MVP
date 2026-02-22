@@ -1,0 +1,21 @@
+{
+  "id": "8ee9dc0ad772ea92",
+  "filePath": "c:\\Users\\Eljabri\\Downloads\\car-rental-mvp\\app\\[locale]\\dashboard\\page.tsx",
+  "timestamp": 1763061024077,
+  "originalContent": "import DashboardPage from \"../../dashboard/page\"\n\ninterface LocalizedDashboardPageProps {\n  params: Promise<{ locale: string }>\n}\n\nexport default async function LocalizedDashboardPage({ params }: LocalizedDashboardPageProps) {\n  return <DashboardPage params={params} />\n}\n",
+  "toolName": "auto-backup",
+  "toolInput": {
+    "file_path": "app\\[locale]\\dashboard\\page.tsx",
+    "trigger": "local-change"
+  },
+  "metadata": {
+    "lineCount": 10,
+    "characterCount": 272,
+    "fileSize": 272,
+    "language": "typescript",
+    "mimeType": "text/plain",
+    "contentHash": "db89ad471ba7cc035c45c52baabbdc45055c4c41469a4969806750080f0ed298"
+  },
+  "backupType": "auto-local-change",
+  "checkpointLabel": "File modified: page.tsx"
+}

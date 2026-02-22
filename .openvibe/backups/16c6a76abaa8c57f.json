@@ -1,0 +1,21 @@
+{
+  "id": "16c6a76abaa8c57f",
+  "filePath": "c:\\Users\\Eljabri\\Downloads\\car-rental-mvp\\components\\ui\\aspect-ratio.tsx",
+  "timestamp": 1763061033497,
+  "originalContent": "'use client'\n\nimport * as AspectRatioPrimitive from '@radix-ui/react-aspect-ratio'\n\nfunction AspectRatio({\n  ...props\n}: React.ComponentProps<typeof AspectRatioPrimitive.Root>) {\n  return <AspectRatioPrimitive.Root data-slot=\"aspect-ratio\" {...props} />\n}\n\nexport { AspectRatio }\n",
+  "toolName": "auto-backup",
+  "toolInput": {
+    "file_path": "components\\ui\\aspect-ratio.tsx",
+    "trigger": "local-change"
+  },
+  "metadata": {
+    "lineCount": 12,
+    "characterCount": 280,
+    "fileSize": 280,
+    "language": "typescript",
+    "mimeType": "text/plain",
+    "contentHash": "09035a9c5b8211fffd34f06a6ec44e053b0d753390e40aea970cb59773176714"
+  },
+  "backupType": "auto-local-change",
+  "checkpointLabel": "File modified: aspect-ratio.tsx"
+}

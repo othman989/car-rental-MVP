@@ -1,0 +1,286 @@
+﻿
+> my-v0-project@0.1.0 build
+> next build
+
+  Ôû▓ Next.js 14.2.16
+  - Environments: .env.local
+
+   Creating an optimized production build ...
+ Ô£ô Compiled successfully
+   Skipping validation of types
+   Skipping linting
+   Collecting page data ...
+   Generating static pages (0/23) ...
+   Generating static pages (5/23) 
+node.exe : Error: 
+Unsupported Server 
+Component type: {...}
+Au caractère Ligne:1 
+: 1
++ & "C:\Program Files\
+nodejs/node.exe" 
+"C:\Program 
+Files\nodejs/node_mo 
+...
++ ~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
+~~~~~
+    + CategoryInfo    
+          : NotSpeci  
+  fied: (Error: Uns   
+ uppor...ent type:    
+ {...}:String) []    
+, RemoteException
+    + FullyQualifiedE 
+   rrorId : NativeCo  
+  mmandError
+ 
+    at e (C:\Users\Elj
+abri\Downloads\car-ren
+tal-mvp\node_modules\.
+pnpm\next@14.2.16_reac
+t-dom@18.3.1_react@18.
+3.1__react@18.3.1\node
+_modules\next\dist\com
+piled\next-server\app-
+page.runtime.prod.js:1
+2:137966)
+    at ek (C:\Users\El
+jabri\Downloads\car-re
+ntal-mvp\node_modules\
+.pnpm\next@14.2.16_rea
+ct-dom@18.3.1_react@18
+.3.1__react@18.3.1\nod
+e_modules\next\dist\co
+mpiled\next-server\app
+-page.runtime.prod.js:
+12:138016)
+    at Array.toJSON (C
+:\Users\Eljabri\Downlo
+ads\car-rental-mvp\nod
+e_modules\.pnpm\next@1
+4.2.16_react-dom@18.3.
+1_react@18.3.1__react@
+18.3.1\node_modules\ne
+xt\dist\compiled\next-
+server\app-page.runtim
+e.prod.js:12:135626)
+    at stringify 
+(<anonymous>)
+    at eP (C:\Users\El
+jabri\Downloads\car-re
+ntal-mvp\node_modules\
+.pnpm\next@14.2.16_rea
+ct-dom@18.3.1_react@18
+.3.1__react@18.3.1\nod
+e_modules\next\dist\co
+mpiled\next-server\app
+-page.runtime.prod.js:
+12:142090)
+    at eE (C:\Users\El
+jabri\Downloads\car-re
+ntal-mvp\node_modules\
+.pnpm\next@14.2.16_rea
+ct-dom@18.3.1_react@18
+.3.1__react@18.3.1\nod
+e_modules\next\dist\co
+mpiled\next-server\app
+-page.runtime.prod.js:
+12:142569)
+    at 
+AsyncLocalStorage.run 
+(node:internal/async_l
+ocal_storage/async_hoo
+ks:91:14)
+    at 
+Timeout._onTimeout (C:
+\Users\Eljabri\Downloa
+ds\car-rental-mvp\node
+_modules\.pnpm\next@14
+.2.16_react-dom@18.3.1
+_react@18.3.1__react@1
+8.3.1\node_modules\nex
+t\dist\compiled\next-s
+erver\app-page.runtime
+.prod.js:12:150268)
+    at listOnTimeout (
+node:internal/timers:5
+88:17)
+    at 
+process.processTimers 
+(node:internal/timers:
+523:7) {
+  digest: '1034400748'
+}
+Error: Unsupported 
+Server Component 
+type: {...}
+    at e (C:\Users\Elj
+abri\Downloads\car-ren
+tal-mvp\node_modules\.
+pnpm\next@14.2.16_reac
+t-dom@18.3.1_react@18.
+3.1__react@18.3.1\node
+_modules\next\dist\com
+piled\next-server\app-
+page.runtime.prod.js:1
+2:137966)
+    at ek (C:\Users\El
+jabri\Downloads\car-re
+ntal-mvp\node_modules\
+.pnpm\next@14.2.16_rea
+ct-dom@18.3.1_react@18
+.3.1__react@18.3.1\nod
+e_modules\next\dist\co
+mpiled\next-server\app
+-page.runtime.prod.js:
+12:138016)
+    at Array.toJSON (C
+:\Users\Eljabri\Downlo
+ads\car-rental-mvp\nod
+e_modules\.pnpm\next@1
+4.2.16_react-dom@18.3.
+1_react@18.3.1__react@
+18.3.1\node_modules\ne
+xt\dist\compiled\next-
+server\app-page.runtim
+e.prod.js:12:135626)
+    at stringify 
+(<anonymous>)
+    at eP (C:\Users\El
+jabri\Downloads\car-re
+ntal-mvp\node_modules\
+.pnpm\next@14.2.16_rea
+ct-dom@18.3.1_react@18
+.3.1__react@18.3.1\nod
+e_modules\next\dist\co
+mpiled\next-server\app
+-page.runtime.prod.js:
+12:142090)
+    at eE (C:\Users\El
+jabri\Downloads\car-re
+ntal-mvp\node_modules\
+.pnpm\next@14.2.16_rea
+ct-dom@18.3.1_react@18
+.3.1__react@18.3.1\nod
+e_modules\next\dist\co
+mpiled\next-server\app
+-page.runtime.prod.js:
+12:142569)
+    at 
+Timeout._onTimeout (C:
+\Users\Eljabri\Downloa
+ds\car-rental-mvp\node
+_modules\.pnpm\next@14
+.2.16_react-dom@18.3.1
+_react@18.3.1__react@1
+8.3.1\node_modules\nex
+t\dist\compiled\next-s
+erver\app-page.runtime
+.prod.js:12:135346)
+    at listOnTimeout (
+node:internal/timers:5
+88:17)
+    at 
+process.processTimers 
+(node:internal/timers:
+523:7) {
+  digest: '4111380962'
+}
+
+Error occurred 
+prerendering page "/da
+shboard/marketplace". 
+Read more: https://nex
+tjs.org/docs/messages/
+prerender-error
+
+Error: Unsupported 
+Server Component 
+type: {...}
+    at e (C:\Users\Elj
+abri\Downloads\car-ren
+tal-mvp\node_modules\.
+pnpm\next@14.2.16_reac
+t-dom@18.3.1_react@18.
+3.1__react@18.3.1\node
+_modules\next\dist\com
+piled\next-server\app-
+page.runtime.prod.js:1
+2:137966)
+    at ek (C:\Users\El
+jabri\Downloads\car-re
+ntal-mvp\node_modules\
+.pnpm\next@14.2.16_rea
+ct-dom@18.3.1_react@18
+.3.1__react@18.3.1\nod
+e_modules\next\dist\co
+mpiled\next-server\app
+-page.runtime.prod.js:
+12:138016)
+    at Array.toJSON (C
+:\Users\Eljabri\Downlo
+ads\car-rental-mvp\nod
+e_modules\.pnpm\next@1
+4.2.16_react-dom@18.3.
+1_react@18.3.1__react@
+18.3.1\node_modules\ne
+xt\dist\compiled\next-
+server\app-page.runtim
+e.prod.js:12:135626)
+    at stringify 
+(<anonymous>)
+    at eP (C:\Users\El
+jabri\Downloads\car-re
+ntal-mvp\node_modules\
+.pnpm\next@14.2.16_rea
+ct-dom@18.3.1_react@18
+.3.1__react@18.3.1\nod
+e_modules\next\dist\co
+mpiled\next-server\app
+-page.runtime.prod.js:
+12:142090)
+    at eE (C:\Users\El
+jabri\Downloads\car-re
+ntal-mvp\node_modules\
+.pnpm\next@14.2.16_rea
+ct-dom@18.3.1_react@18
+.3.1__react@18.3.1\nod
+e_modules\next\dist\co
+mpiled\next-server\app
+-page.runtime.prod.js:
+12:142569)
+    at 
+AsyncLocalStorage.run 
+(node:internal/async_l
+ocal_storage/async_hoo
+ks:91:14)
+    at 
+Timeout._onTimeout (C:
+\Users\Eljabri\Downloa
+ds\car-rental-mvp\node
+_modules\.pnpm\next@14
+.2.16_react-dom@18.3.1
+_react@18.3.1__react@1
+8.3.1\node_modules\nex
+t\dist\compiled\next-s
+erver\app-page.runtime
+.prod.js:12:150268)
+    at listOnTimeout (
+node:internal/timers:5
+88:17)
+    at 
+process.processTimers 
+(node:internal/timers:
+523:7)
+   Generating static pages (11/23) 
+   Generating static pages (17/23) 
+ Ô£ô Generating static pages (23/23)
+
+> Export encountered 
+errors on following 
+paths:
+	/dashboard/marketplac
+e/page: 
+/dashboard/marketplace

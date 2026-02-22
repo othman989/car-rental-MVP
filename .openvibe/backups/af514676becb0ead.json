@@ -1,0 +1,21 @@
+{
+  "id": "af514676becb0ead",
+  "filePath": "c:\\Users\\Eljabri\\Downloads\\car-rental-mvp\\scripts\\008_create_storage_bucket.sql",
+  "timestamp": 1763061047845,
+  "originalContent": "-- Create storage bucket for car photos\nINSERT INTO storage.buckets (id, name, public) \nVALUES ('car-photos', 'car-photos', true)\nON CONFLICT (id) DO NOTHING;\n\n-- Create storage policy for car photos\nCREATE POLICY \"Agency can upload car photos\" ON storage.objects\n  FOR INSERT WITH CHECK (\n    bucket_id = 'car-photos' AND\n    auth.uid()::text = (storage.foldername(name))[1]\n  );\n\nCREATE POLICY \"Anyone can view car photos\" ON storage.objects\n  FOR SELECT USING (bucket_id = 'car-photos');\n\nCREATE POLICY \"Agency can update their car photos\" ON storage.objects\n  FOR UPDATE USING (\n    bucket_id = 'car-photos' AND\n    auth.uid()::text = (storage.foldername(name))[1]\n  );\n\nCREATE POLICY \"Agency can delete their car photos\" ON storage.objects\n  FOR DELETE USING (\n    bucket_id = 'car-photos' AND\n    auth.uid()::text = (storage.foldername(name))[1]\n  );\n",
+  "toolName": "auto-backup",
+  "toolInput": {
+    "file_path": "scripts\\008_create_storage_bucket.sql",
+    "trigger": "local-change"
+  },
+  "metadata": {
+    "lineCount": 27,
+    "characterCount": 857,
+    "fileSize": 857,
+    "language": "sql",
+    "mimeType": "text/plain",
+    "contentHash": "b384733109d158ce1f4497997cad5aa6fa8312818f31a1d90f68b2bcc719300a"
+  },
+  "backupType": "auto-local-change",
+  "checkpointLabel": "File modified: 008_create_storage_bucket.sql"
+}

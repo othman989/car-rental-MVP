@@ -1,0 +1,21 @@
+{
+  "id": "887e6212253598c3",
+  "filePath": "c:\\Users\\Eljabri\\Downloads\\car-rental-mvp\\lib\\i18n.ts",
+  "timestamp": 1763061043283,
+  "originalContent": "export const defaultLocale = \"en\"\nexport const locales = [\"en\", \"es\", \"fr\"] as const\nexport type Locale = (typeof locales)[number]\n\nexport const localeNames: Record<Locale, string> = {\n  en: \"English\",\n  es: \"Español\",\n  fr: \"Français\",\n}\n\nexport const localeFlags: Record<Locale, string> = {\n  en: \"🇺🇸\",\n  es: \"🇪🇸\",\n  fr: \"🇫🇷\",\n}\n\nexport function getLocaleFromPath(pathname: string): Locale {\n  const segments = pathname.split(\"/\")\n  const locale = segments[1] as Locale\n  return locales.includes(locale) ? locale : defaultLocale\n}\n\nexport function removeLocaleFromPath(pathname: string): string {\n  const segments = pathname.split(\"/\")\n  if (locales.includes(segments[1] as Locale)) {\n    return \"/\" + segments.slice(2).join(\"/\")\n  }\n  return pathname\n}\n",
+  "toolName": "auto-backup",
+  "toolInput": {
+    "file_path": "lib\\i18n.ts",
+    "trigger": "local-change"
+  },
+  "metadata": {
+    "lineCount": 30,
+    "characterCount": 762,
+    "fileSize": 776,
+    "language": "typescript",
+    "mimeType": "text/plain",
+    "contentHash": "70ebec0b3bbf1e4aff3bd736c5d5096d66d541dd4e4ab5c7f58b4166a09dab9d"
+  },
+  "backupType": "auto-local-change",
+  "checkpointLabel": "File modified: i18n.ts"
+}

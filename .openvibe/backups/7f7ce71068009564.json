@@ -1,0 +1,21 @@
+{
+  "id": "7f7ce71068009564",
+  "filePath": "c:\\Users\\Eljabri\\Downloads\\car-rental-mvp\\app\\rentals\\loading.tsx",
+  "timestamp": 1763061030632,
+  "originalContent": "export default function Loading() {\n  return null\n}\n",
+  "toolName": "auto-backup",
+  "toolInput": {
+    "file_path": "app\\rentals\\loading.tsx",
+    "trigger": "local-change"
+  },
+  "metadata": {
+    "lineCount": 4,
+    "characterCount": 52,
+    "fileSize": 52,
+    "language": "typescript",
+    "mimeType": "text/plain",
+    "contentHash": "9e1ac4077d21536321677f9b65d9cf9ab3c44496a8d336c502a58570df373ac2"
+  },
+  "backupType": "auto-local-change",
+  "checkpointLabel": "File modified: loading.tsx"
+}

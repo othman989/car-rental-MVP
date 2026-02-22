@@ -1,0 +1,21 @@
+{
+  "id": "1d6e860a16df8aa4",
+  "filePath": "c:\\Users\\Eljabri\\Downloads\\car-rental-mvp\\scripts\\002_create_cars_table.sql",
+  "timestamp": 1763061046788,
+  "originalContent": "-- Create cars table for fleet management\nCREATE TABLE IF NOT EXISTS public.cars (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  agency_id UUID NOT NULL REFERENCES public.agencies(id) ON DELETE CASCADE,\n  make TEXT NOT NULL,\n  model TEXT NOT NULL,\n  year INTEGER NOT NULL,\n  license_plate TEXT NOT NULL,\n  color TEXT,\n  fuel_type TEXT CHECK (fuel_type IN ('gasoline', 'diesel', 'electric', 'hybrid')),\n  transmission TEXT CHECK (transmission IN ('manual', 'automatic')),\n  seats INTEGER DEFAULT 5,\n  daily_rate DECIMAL(10,2) NOT NULL,\n  status TEXT DEFAULT 'available' CHECK (status IN ('available', 'rented', 'maintenance', 'out_of_service')),\n  mileage INTEGER DEFAULT 0,\n  photos TEXT[], -- Array of photo URLs\n  features TEXT[], -- Array of car features\n  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),\n  updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()\n);\n\n-- Enable RLS for cars\nALTER TABLE public.cars ENABLE ROW LEVEL SECURITY;\n\n-- Create policies for cars\nCREATE POLICY \"cars_select_own_agency\" ON public.cars \n  FOR SELECT USING (agency_id = auth.uid());\n\nCREATE POLICY \"cars_insert_own_agency\" ON public.cars \n  FOR INSERT WITH CHECK (agency_id = auth.uid());\n\nCREATE POLICY \"cars_update_own_agency\" ON public.cars \n  FOR UPDATE USING (agency_id = auth.uid());\n\nCREATE POLICY \"cars_delete_own_agency\" ON public.cars \n  FOR DELETE USING (agency_id = auth.uid());\n",
+  "toolName": "auto-backup",
+  "toolInput": {
+    "file_path": "scripts\\002_create_cars_table.sql",
+    "trigger": "local-change"
+  },
+  "metadata": {
+    "lineCount": 37,
+    "characterCount": 1383,
+    "fileSize": 1383,
+    "language": "sql",
+    "mimeType": "text/plain",
+    "contentHash": "fdf546f7eff6babdd7b9014f1ef1c5b5bbaed65af5fe12e74ddd79a13312a220"
+  },
+  "backupType": "auto-local-change",
+  "checkpointLabel": "File modified: 002_create_cars_table.sql"
+}

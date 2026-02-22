@@ -1,0 +1,21 @@
+{
+  "id": "9508d36c0276f564",
+  "filePath": "c:\\Users\\Eljabri\\Downloads\\car-rental-mvp\\scripts\\001_create_agencies_table.sql",
+  "timestamp": 1763061046644,
+  "originalContent": "-- Create agencies table for car rental agencies\nCREATE TABLE IF NOT EXISTS public.agencies (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  email TEXT UNIQUE NOT NULL,\n  name TEXT NOT NULL,\n  phone TEXT,\n  address TEXT,\n  city TEXT,\n  country TEXT,\n  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),\n  updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()\n);\n\n-- Enable RLS for agencies\nALTER TABLE public.agencies ENABLE ROW LEVEL SECURITY;\n\n-- Create policies for agencies\nCREATE POLICY \"agencies_select_own\" ON public.agencies \n  FOR SELECT USING (auth.uid() = id);\n\nCREATE POLICY \"agencies_update_own\" ON public.agencies \n  FOR UPDATE USING (auth.uid() = id);\n\nCREATE POLICY \"agencies_insert_own\" ON public.agencies \n  FOR INSERT WITH CHECK (auth.uid() = id);\n",
+  "toolName": "auto-backup",
+  "toolInput": {
+    "file_path": "scripts\\001_create_agencies_table.sql",
+    "trigger": "local-change"
+  },
+  "metadata": {
+    "lineCount": 26,
+    "characterCount": 767,
+    "fileSize": 767,
+    "language": "sql",
+    "mimeType": "text/plain",
+    "contentHash": "da371ed03bef4d049dd23fa69cb305be7f6fb742f63da1eae881a6774a40f2ae"
+  },
+  "backupType": "auto-local-change",
+  "checkpointLabel": "File modified: 001_create_agencies_table.sql"
+}

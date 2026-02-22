@@ -1,0 +1,21 @@
+{
+  "id": "5d7aef0d63937aee",
+  "filePath": "c:\\Users\\Eljabri\\Downloads\\car-rental-mvp\\components\\ui\\toaster.tsx",
+  "timestamp": 1763061041870,
+  "originalContent": "'use client'\n\nimport { useToast } from '@/hooks/use-toast'\nimport {\n  Toast,\n  ToastClose,\n  ToastDescription,\n  ToastProvider,\n  ToastTitle,\n  ToastViewport,\n} from '@/components/ui/toast'\n\nexport function Toaster() {\n  const { toasts } = useToast()\n\n  return (\n    <ToastProvider>\n      {toasts.map(function ({ id, title, description, action, ...props }) {\n        return (\n          <Toast key={id} {...props}>\n            <div className=\"grid gap-1\">\n              {title && <ToastTitle>{title}</ToastTitle>}\n              {description && (\n                <ToastDescription>{description}</ToastDescription>\n              )}\n            </div>\n            {action}\n            <ToastClose />\n          </Toast>\n        )\n      })}\n      <ToastViewport />\n    </ToastProvider>\n  )\n}\n",
+  "toolName": "auto-backup",
+  "toolInput": {
+    "file_path": "components\\ui\\toaster.tsx",
+    "trigger": "local-change"
+  },
+  "metadata": {
+    "lineCount": 36,
+    "characterCount": 786,
+    "fileSize": 786,
+    "language": "typescript",
+    "mimeType": "text/plain",
+    "contentHash": "2dfd19d81413d2eda50679dd8caa1cad25ebb34194b37fa1ddfb7dd647939f6d"
+  },
+  "backupType": "auto-local-change",
+  "checkpointLabel": "File modified: toaster.tsx"
+}

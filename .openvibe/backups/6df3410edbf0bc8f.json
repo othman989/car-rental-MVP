@@ -1,0 +1,21 @@
+{
+  "id": "6df3410edbf0bc8f",
+  "filePath": "c:\\Users\\Eljabri\\Downloads\\car-rental-mvp\\lib\\supabase\\client.ts",
+  "timestamp": 1763061043293,
+  "originalContent": "import { createBrowserClient } from \"@supabase/ssr\"\n\nexport function createClient() {\n  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL\n  const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY\n\n  if (!supabaseUrl || !supabaseKey) {\n    throw new Error('Missing Supabase credentials')\n  }\n\n  return createBrowserClient(supabaseUrl, supabaseKey)\n}\n",
+  "toolName": "auto-backup",
+  "toolInput": {
+    "file_path": "lib\\supabase\\client.ts",
+    "trigger": "local-change"
+  },
+  "metadata": {
+    "lineCount": 13,
+    "characterCount": 362,
+    "fileSize": 362,
+    "language": "typescript",
+    "mimeType": "text/plain",
+    "contentHash": "3c6b9390487e8fd119578a5557f44e5bbe11c706ca5c722ef41a0c0a18277056"
+  },
+  "backupType": "auto-local-change",
+  "checkpointLabel": "File modified: client.ts"
+}

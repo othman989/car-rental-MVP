@@ -1,0 +1,21 @@
+{
+  "id": "b835a715dc7c51cb",
+  "filePath": "c:\\Users\\Eljabri\\Downloads\\car-rental-mvp\\components\\blacklist-customer-form.tsx",
+  "timestamp": 1763061031240,
+  "originalContent": "\"use client\"\n\nimport { useState } from \"react\"\nimport { useRouter } from \"next/navigation\"\nimport { createClient } from \"@/lib/supabase/client\"\nimport { Button } from \"@/components/ui/button\"\nimport {\n  Dialog,\n  DialogContent,\n  DialogDescription,\n  DialogFooter,\n  DialogHeader,\n  DialogTitle,\n  DialogTrigger,\n} from \"@/components/ui/dialog\"\nimport { Textarea } from \"@/components/ui/textarea\"\nimport { Label } from \"@/components/ui/label\"\nimport { Ban, AlertTriangle } from \"lucide-react\"\n\ninterface BlacklistCustomerFormProps {\n  customerId: string\n}\n\nexport function BlacklistCustomerForm({ customerId }: BlacklistCustomerFormProps) {\n  const router = useRouter()\n  const [isOpen, setIsOpen] = useState(false)\n  const [isLoading, setIsLoading] = useState(false)\n  const [reason, setReason] = useState(\"\")\n  const [error, setError] = useState<string | null>(null)\n\n  const handleBlacklist = async () => {\n    if (!reason.trim()) {\n      setError(\"Please provide a reason for blacklisting this customer\")\n      return\n    }\n\n    setIsLoading(true)\n    setError(null)\n\n    try {\n      const supabase = createClient()\n\n      const { error: updateError } = await supabase\n        .from(\"customers\")\n        .update({\n          is_blacklisted: true,\n          blacklist_reason: reason.trim(),\n        })\n        .eq(\"id\", customerId)\n\n      if (updateError) throw updateError\n\n      setIsOpen(false)\n      router.refresh()\n    } catch (error: unknown) {\n      setError(error instanceof Error ? error.message : \"An error occurred\")\n    } finally {\n      setIsLoading(false)\n    }\n  }\n\n  return (\n    <Dialog open={isOpen} onOpenChange={setIsOpen}>\n      <DialogTrigger asChild>\n        <Button variant=\"outline\" className=\"text-red-600 hover:text-red-700 bg-transparent\">\n          <Ban className=\"h-4 w-4 mr-2\" />\n          Blacklist Customer\n        </Button>\n      </DialogTrigger>\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle className=\"flex items-center gap-2 text-red-600\">\n            <AlertTriangle className=\"h-5 w-5\" />\n            Blacklist Customer\n          </DialogTitle>\n          <DialogDescription>\n            This action will prevent the customer from making future rentals. Please provide a reason for blacklisting\n            this customer.\n          </DialogDescription>\n        </DialogHeader>\n\n        <div className=\"space-y-4\">\n          <div>\n            <Label htmlFor=\"reason\">Reason for Blacklisting</Label>\n            <Textarea\n              id=\"reason\"\n              placeholder=\"e.g., Damaged vehicle, Late returns, Payment issues...\"\n              value={reason}\n              onChange={(e) => setReason(e.target.value)}\n              className=\"mt-2\"\n            />\n          </div>\n\n          {error && <div className=\"text-sm text-destructive bg-destructive/10 p-3 rounded-md\">{error}</div>}\n        </div>\n\n        <DialogFooter>\n          <Button variant=\"outline\" onClick={() => setIsOpen(false)}>\n            Cancel\n          </Button>\n          <Button variant=\"destructive\" onClick={handleBlacklist} disabled={isLoading}>\n            {isLoading ? \"Blacklisting...\" : \"Blacklist Customer\"}\n          </Button>\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  )\n}\n",
+  "toolName": "auto-backup",
+  "toolInput": {
+    "file_path": "components\\blacklist-customer-form.tsx",
+    "trigger": "local-change"
+  },
+  "metadata": {
+    "lineCount": 109,
+    "characterCount": 3242,
+    "fileSize": 3242,
+    "language": "typescript",
+    "mimeType": "text/plain",
+    "contentHash": "630d0a68387a31549ca130c51415106c4a58da769ae585366a2e6f807c142f2c"
+  },
+  "backupType": "auto-local-change",
+  "checkpointLabel": "File modified: blacklist-customer-form.tsx"
+}

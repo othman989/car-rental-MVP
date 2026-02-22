@@ -1,0 +1,21 @@
+{
+  "id": "6dc25bbe45a9abc7",
+  "filePath": "c:\\Users\\Eljabri\\Downloads\\car-rental-mvp\\app\\auth\\verify-email\\page.tsx",
+  "timestamp": 1763061025254,
+  "originalContent": "import { Card, CardContent, CardDescription, CardHeader, CardTitle } from \"@/components/ui/card\"\n\nexport default function VerifyEmailPage() {\n  return (\n    <div className=\"flex min-h-svh w-full items-center justify-center p-6 md:p-10\">\n      <div className=\"w-full max-w-sm\">\n        <div className=\"flex flex-col gap-6\">\n          <Card>\n            <CardHeader className=\"text-center\">\n              <CardTitle className=\"text-2xl\">Check Your Email</CardTitle>\n              <CardDescription>We&apos;ve sent you a verification link</CardDescription>\n            </CardHeader>\n            <CardContent>\n              <p className=\"text-sm text-muted-foreground text-center\">\n                Please check your email and click the verification link to activate your agency account. Once verified,\n                you can sign in to start managing your car rental business.\n              </p>\n            </CardContent>\n          </Card>\n        </div>\n      </div>\n    </div>\n  )\n}\n",
+  "toolName": "auto-backup",
+  "toolInput": {
+    "file_path": "app\\auth\\verify-email\\page.tsx",
+    "trigger": "local-change"
+  },
+  "metadata": {
+    "lineCount": 25,
+    "characterCount": 982,
+    "fileSize": 982,
+    "language": "typescript",
+    "mimeType": "text/plain",
+    "contentHash": "0c041ceb40e1893d0e7df75d17bedac006da5d19bfb6ba0d47e21e751c5d7103"
+  },
+  "backupType": "auto-local-change",
+  "checkpointLabel": "File modified: page.tsx"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "b5de7c8d6cabbb01",
+  "filePath": "c:\\Users\\Eljabri\\Downloads\\car-rental-mvp\\scripts\\005_create_activity_logs_table.sql",
+  "timestamp": 1763061047485,
+  "originalContent": "-- Create activity logs table for immutable audit trail\nCREATE TABLE IF NOT EXISTS public.activity_logs (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  agency_id UUID NOT NULL REFERENCES public.agencies(id) ON DELETE CASCADE,\n  user_id UUID NOT NULL, -- The agency user who performed the action\n  action_type TEXT NOT NULL, -- e.g., 'car_created', 'rental_confirmed', 'customer_blacklisted'\n  entity_type TEXT NOT NULL, -- e.g., 'car', 'rental', 'customer'\n  entity_id UUID NOT NULL, -- ID of the affected entity\n  old_values JSONB, -- Previous state (for updates)\n  new_values JSONB, -- New state\n  ip_address INET,\n  user_agent TEXT,\n  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()\n);\n\n-- Enable RLS for activity logs\nALTER TABLE public.activity_logs ENABLE ROW LEVEL SECURITY;\n\n-- Create policies for activity logs (read-only for agencies)\nCREATE POLICY \"activity_logs_select_own_agency\" ON public.activity_logs \n  FOR SELECT USING (agency_id = auth.uid());\n\n-- No insert, update, or delete policies - logs are inserted via triggers/functions\n",
+  "toolName": "auto-backup",
+  "toolInput": {
+    "file_path": "scripts\\005_create_activity_logs_table.sql",
+    "trigger": "local-change"
+  },
+  "metadata": {
+    "lineCount": 24,
+    "characterCount": 1055,
+    "fileSize": 1055,
+    "language": "sql",
+    "mimeType": "text/plain",
+    "contentHash": "a70fba202ef5bd7f45deae23f1b011aa088d6f040915467b59cb55833666a1f6"
+  },
+  "backupType": "auto-local-change",
+  "checkpointLabel": "File modified: 005_create_activity_logs_table.sql"
+}

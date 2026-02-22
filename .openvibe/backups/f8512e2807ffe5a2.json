@@ -1,0 +1,21 @@
+{
+  "id": "f8512e2807ffe5a2",
+  "filePath": "c:\\Users\\Eljabri\\Downloads\\car-rental-mvp\\scripts\\004_create_rentals_table.sql",
+  "timestamp": 1763061047239,
+  "originalContent": "-- Create rentals table\nCREATE TABLE IF NOT EXISTS public.rentals (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  agency_id UUID NOT NULL REFERENCES public.agencies(id) ON DELETE CASCADE,\n  car_id UUID NOT NULL REFERENCES public.cars(id) ON DELETE CASCADE,\n  customer_id UUID NOT NULL REFERENCES public.customers(id) ON DELETE CASCADE,\n  start_date DATE NOT NULL,\n  end_date DATE NOT NULL,\n  pickup_location TEXT,\n  return_location TEXT,\n  daily_rate DECIMAL(10,2) NOT NULL,\n  total_amount DECIMAL(10,2) NOT NULL,\n  deposit_amount DECIMAL(10,2) DEFAULT 0,\n  status TEXT DEFAULT 'pending' CHECK (status IN ('pending', 'confirmed', 'active', 'completed', 'cancelled')),\n  notes TEXT,\n  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),\n  updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()\n);\n\n-- Enable RLS for rentals\nALTER TABLE public.rentals ENABLE ROW LEVEL SECURITY;\n\n-- Create policies for rentals\nCREATE POLICY \"rentals_select_own_agency\" ON public.rentals \n  FOR SELECT USING (agency_id = auth.uid());\n\nCREATE POLICY \"rentals_insert_own_agency\" ON public.rentals \n  FOR INSERT WITH CHECK (agency_id = auth.uid());\n\nCREATE POLICY \"rentals_update_own_agency\" ON public.rentals \n  FOR UPDATE USING (agency_id = auth.uid());\n\nCREATE POLICY \"rentals_delete_own_agency\" ON public.rentals \n  FOR DELETE USING (agency_id = auth.uid());\n",
+  "toolName": "auto-backup",
+  "toolInput": {
+    "file_path": "scripts\\004_create_rentals_table.sql",
+    "trigger": "local-change"
+  },
+  "metadata": {
+    "lineCount": 35,
+    "characterCount": 1340,
+    "fileSize": 1340,
+    "language": "sql",
+    "mimeType": "text/plain",
+    "contentHash": "379140cd36855f40506e502c3d0893a3c70f2aa65177fc0718c8d9bf7d04ab37"
+  },
+  "backupType": "auto-local-change",
+  "checkpointLabel": "File modified: 004_create_rentals_table.sql"
+}

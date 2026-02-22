@@ -1,0 +1,21 @@
+{
+  "id": "8b52e6a1df6a967d",
+  "filePath": "c:\\Users\\Eljabri\\Downloads\\car-rental-mvp\\components\\ui\\progress.tsx",
+  "timestamp": 1763061038688,
+  "originalContent": "'use client'\n\nimport * as React from 'react'\nimport * as ProgressPrimitive from '@radix-ui/react-progress'\n\nimport { cn } from '@/lib/utils'\n\nfunction Progress({\n  className,\n  value,\n  ...props\n}: React.ComponentProps<typeof ProgressPrimitive.Root>) {\n  return (\n    <ProgressPrimitive.Root\n      data-slot=\"progress\"\n      className={cn(\n        'bg-primary/20 relative h-2 w-full overflow-hidden rounded-full',\n        className,\n      )}\n      {...props}\n    >\n      <ProgressPrimitive.Indicator\n        data-slot=\"progress-indicator\"\n        className=\"bg-primary h-full w-full flex-1 transition-all\"\n        style={{ transform: `translateX(-${100 - (value || 0)}%)` }}\n      />\n    </ProgressPrimitive.Root>\n  )\n}\n\nexport { Progress }\n",
+  "toolName": "auto-backup",
+  "toolInput": {
+    "file_path": "components\\ui\\progress.tsx",
+    "trigger": "local-change"
+  },
+  "metadata": {
+    "lineCount": 32,
+    "characterCount": 741,
+    "fileSize": 741,
+    "language": "typescript",
+    "mimeType": "text/plain",
+    "contentHash": "d48446fe6380e0fb272988c37992a4633b7002dd7e8faa639993f38e010953aa"
+  },
+  "backupType": "auto-local-change",
+  "checkpointLabel": "File modified: progress.tsx"
+}

@@ -1,0 +1,28 @@
+﻿app/[locale]/dashboard/page.tsx(8,25): error TS2322: Type '{ params: Promise<{ locale: string; }>; }' is not assignable to type 'IntrinsicAttributes'.
+  Property 'params' does not exist on type 'IntrinsicAttributes'.
+app/dashboard/cars/[id]/edit-sharing/page.tsx(316,54): error TS7006: Parameter 'city' implicitly has an 'any' type.
+app/dashboard/cars/[id]/edit-sharing/page.tsx(316,60): error TS7006: Parameter 'index' implicitly has an 'any' type.
+app/dashboard/cars/[id]/edit-sharing/page.tsx(342,56): error TS7006: Parameter 'location' implicitly has an 'any' type.
+app/dashboard/cars/[id]/edit-sharing/page.tsx(342,66): error TS7006: Parameter 'index' implicitly has an 'any' type.
+app/dashboard/cars/[id]/edit-sharing/page.tsx(384,66): error TS7006: Parameter 'blockedPeriod' implicitly has an 'any' type.
+app/dashboard/cars/[id]/edit-sharing/page.tsx(384,81): error TS7006: Parameter 'index' implicitly has an 'any' type.
+app/dashboard/cars/[id]/edit-sharing/page.tsx(395,65): error TS2552: Cannot find name 'sharedCard'. Did you mean 'sharedCar'?
+app/dashboard/cars/[id]/edit-sharing/page.tsx(462,30): error TS2552: Cannot find name 'sharedCard'. Did you mean 'sharedCar'?
+app/dashboard/cars/sharing/page.tsx(328,68): error TS7006: Parameter 'city' implicitly has an 'any' type.
+app/dashboard/cars/sharing/page.tsx(328,74): error TS7006: Parameter 'index' implicitly has an 'any' type.
+app/dashboard/cars/sharing/page.tsx(339,70): error TS7006: Parameter 'location' implicitly has an 'any' type.
+app/dashboard/cars/sharing/page.tsx(339,80): error TS7006: Parameter 'index' implicitly has an 'any' type.
+app/marketplace/cars/[id]/page.tsx(188,50): error TS7006: Parameter 'photo' implicitly has an 'any' type.
+app/marketplace/cars/[id]/page.tsx(188,57): error TS7006: Parameter 'index' implicitly has an 'any' type.
+app/marketplace/cars/[id]/page.tsx(286,42): error TS7006: Parameter 'feature' implicitly has an 'any' type.
+app/marketplace/cars/[id]/page.tsx(286,51): error TS7006: Parameter 'index' implicitly has an 'any' type.
+components/ui/chart.tsx(34,7): error TS2339: Property 'active' does not exist on type 'Omit<ClassAttributes<HTMLDivElement> & HTMLAttributes<HTMLDivElement> & { hideLabel?: boolean | undefined; hideIndicator?: boolean | undefined; indicator?: "line" | ... 2 more ... | undefined; nameKey?: string | undefined; labelKey?: string | undefined; }, "ref">'.
+components/ui/chart.tsx(35,7): error TS2339: Property 'payload' does not exist on type 'Omit<ClassAttributes<HTMLDivElement> & HTMLAttributes<HTMLDivElement> & { hideLabel?: boolean | undefined; hideIndicator?: boolean | undefined; indicator?: "line" | ... 2 more ... | undefined; nameKey?: string | undefined; labelKey?: string | undefined; }, "ref">'.
+components/ui/chart.tsx(40,7): error TS2339: Property 'label' does not exist on type 'Omit<ClassAttributes<HTMLDivElement> & HTMLAttributes<HTMLDivElement> & { hideLabel?: boolean | undefined; hideIndicator?: boolean | undefined; indicator?: "line" | ... 2 more ... | undefined; nameKey?: string | undefined; labelKey?: string | undefined; }, "ref">'.
+components/ui/chart.tsx(41,7): error TS2339: Property 'labelFormatter' does not exist on type 'Omit<ClassAttributes<HTMLDivElement> & HTMLAttributes<HTMLDivElement> & { hideLabel?: boolean | undefined; hideIndicator?: boolean | undefined; indicator?: "line" | ... 2 more ... | undefined; nameKey?: string | undefined; labelKey?: string | undefined; }, "ref">'.
+components/ui/chart.tsx(42,7): error TS2339: Property 'labelClassName' does not exist on type 'Omit<ClassAttributes<HTMLDivElement> & HTMLAttributes<HTMLDivElement> & { hideLabel?: boolean | undefined; hideIndicator?: boolean | undefined; indicator?: "line" | ... 2 more ... | undefined; nameKey?: string | undefined; labelKey?: string | undefined; }, "ref">'.
+components/ui/chart.tsx(43,7): error TS2339: Property 'formatter' does not exist on type 'Omit<ClassAttributes<HTMLDivElement> & HTMLAttributes<HTMLDivElement> & { hideLabel?: boolean | undefined; hideIndicator?: boolean | undefined; indicator?: "line" | ... 2 more ... | undefined; nameKey?: string | undefined; labelKey?: string | undefined; }, "ref">'.
+components/ui/chart.tsx(84,25): error TS7006: Parameter 'item' implicitly has an 'any' type.
+components/ui/chart.tsx(84,31): error TS7006: Parameter 'index' implicitly has an 'any' type.
+components/ui/command.tsx(53,9): error TS2322: Type '{ children: Element; className: string; showCloseButton: boolean; }' is not assignable to type 'IntrinsicAttributes & Omit<DialogContentProps & RefAttributes<HTMLDivElement>, "ref"> & RefAttributes<...>'.
+  Property 'showCloseButton' does not exist on type 'IntrinsicAttributes & Omit<DialogContentProps & RefAttributes<HTMLDivElement>, "ref"> & RefAttributes<...>'.

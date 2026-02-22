@@ -1,0 +1,21 @@
+{
+  "id": "b0e6e741021eb189",
+  "filePath": "c:\\Users\\Eljabri\\Downloads\\car-rental-mvp\\components\\ui\\separator.tsx",
+  "timestamp": 1763061039652,
+  "originalContent": "'use client'\n\nimport * as React from 'react'\nimport * as SeparatorPrimitive from '@radix-ui/react-separator'\n\nimport { cn } from '@/lib/utils'\n\nfunction Separator({\n  className,\n  orientation = 'horizontal',\n  decorative = true,\n  ...props\n}: React.ComponentProps<typeof SeparatorPrimitive.Root>) {\n  return (\n    <SeparatorPrimitive.Root\n      data-slot=\"separator\"\n      decorative={decorative}\n      orientation={orientation}\n      className={cn(\n        'bg-border shrink-0 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Separator }\n",
+  "toolName": "auto-backup",
+  "toolInput": {
+    "file_path": "components\\ui\\separator.tsx",
+    "trigger": "local-change"
+  },
+  "metadata": {
+    "lineCount": 29,
+    "characterCount": 700,
+    "fileSize": 700,
+    "language": "typescript",
+    "mimeType": "text/plain",
+    "contentHash": "96ef29b5aa9a169fd23a813ebbd4a721ba693c9ba73b9bdd9b4ece6788e9279c"
+  },
+  "backupType": "auto-local-change",
+  "checkpointLabel": "File modified: separator.tsx"
+}
